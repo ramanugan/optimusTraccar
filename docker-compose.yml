@@ -1,0 +1,30 @@
+version: "3.1"
+
+services:
+  traccar:
+    build:
+      context: './docker'
+      dockerfile: Dockerfile
+    container_name: traccar
+    restart: always
+    volumes:
+      - traccar-logs:/opt/traccar/logs
+    ports:
+      # Protocolos de trackers (TCP)
+      - "5004:5004/tcp"   # gl200
+      - "5011:5011/tcp"   # suntech
+      - "5013:5013/tcp"   # h02
+      - "5023:5023/tcp"   # gt06
+      - "5027:5027/tcp"   # teltonika
+      - "5033:5033/tcp"   # cellocator
+      - "5046:5046/tcp"   # ruptela
+      - "5055:5055/tcp"   # osmand
+      - "5094:5094/tcp"   # t800x
+      - "5154:5154/tcp"   # sigfox
+      # Sanfone / custom
+      - "3002:3002/tcp"
+      # Calamp (UDP)
+      - "5082:5082/udp"
+
+volumes:
+  traccar-logs:
